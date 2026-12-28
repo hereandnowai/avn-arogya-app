@@ -1,0 +1,17 @@
+/* Same look as the main app: its palette, buttons and interpreter styles. */
+@import "../../src/app/globals.css";
+
+/* Tailwind only scans this folder by default; also scan the shared interpreter files. */
+@source "../../src/app/dashboard/interpreter";
+@source "../../src/components/brand.tsx";
+
+/* The main app gets these from next/font; here they come from Google Fonts (index.html). */
+:root {
+  --font-poppins: "Poppins";
+  --font-tamil: "Noto Sans Tamil";
+  --font-devanagari: "Noto Sans Devanagari";
+  --font-telugu: "Noto Sans Telugu";
+  --font-malayalam: "Noto Sans Malayalam";
+  --font-kannada: "Noto Sans Kannada";
+  --font-bengali: "Noto Sans Bengali";
+}

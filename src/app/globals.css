@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+/* AVN Arogya palette: forest green from avnarogya.in, saffron-orange accent, warm cream page. */
+@theme {
+  --color-brand-950: #0b2513;
+  --color-brand-900: #123a1e;
+  --color-brand-800: #184825;
+  --color-brand-700: #1f5c30;
+  --color-brand-600: #2a7a40;
+  --color-brand-200: #c7e0cd;
+  --color-brand-100: #e3f0e6;
+  --color-brand-50: #f1f8f2;
+
+  --color-accent-700: #c2470f;
+  --color-accent-600: #e0581b;
+  --color-accent-500: #f06a2a;
+  --color-accent-100: #fde3d5;
+  --color-accent-50: #fff4ed;
+
+  /* Lime leaf green from avnarogya.in (live / listening indicators). */
+  --color-leaf-500: #83bc2d;
+
+  --color-cream: #fdfaf2;
+  --color-ink: #1c2420;
+  --color-muted: #5f6b64;
+  --color-line: #e8e3d6;
+
+  --font-sans: var(--font-poppins), var(--font-tamil), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600;
+  }
+  .label {
+    @apply text-xs font-medium text-muted;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900 disabled:opacity-60;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-600 disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-brand-200 hover:bg-brand-50 disabled:opacity-60;
+  }
+  .btn-small {
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink transition hover:border-brand-200 hover:bg-brand-50;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Interpreter: the extra Indian scripts are loaded only on that page (see dashboard/interpreter/page.tsx). */
+.interpreter-fonts {
+  font-family: var(--font-poppins), var(--font-tamil), var(--font-devanagari), var(--font-telugu), var(--font-malayalam),
+    var(--font-kannada), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tamil and Hindi need a little more line height than Latin text. */
+:lang(ta),
+:lang(hi) {
+  line-height: 1.6;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-break {
+    break-inside: avoid;
+  }
 }

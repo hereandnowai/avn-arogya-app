@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate Cloudflare project with its own config.
+    "interpreter-site/**",
   ]),
 ]);
 

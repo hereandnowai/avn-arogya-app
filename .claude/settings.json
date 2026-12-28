@@ -3,7 +3,11 @@
     "allow": [
       "mcp__claude-in-chrome__tabs_context_mcp",
       "ClaudeInChromeDomain(saffron-app.vercel.app)",
-      "ClaudeInChromeDomain(www.avnarogya.in)"
+      "ClaudeInChromeDomain(www.avnarogya.in)",
+      "ClaudeInChromeDomain(localhost:3311)",
+      "ClaudeInChromeDomain(localhost:8788)",
+      "ClaudeInChromeDomain(localhost:54809)",
+      "ClaudeInChromeDomain(localhost:55105)"
     ]
   }
 }
